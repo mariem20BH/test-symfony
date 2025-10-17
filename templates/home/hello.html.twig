@@ -1,0 +1,25 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Hello HomeController!{% endblock %}
+
+{% block body %}
+{% set pi = 3.14 %}
+{% set t = "wonderfol" %}
+{% set t1 = ["hello" ,36, "yes"] %}
+{% set t2 = {"nom": "Ali" ,"age":44} %}
+{% set t3 = ["Hello", {"title":"ABC"} ] %}
+<div>
+<h1>hello {{name}}
+<h2>hello {{age}} 
+</div>
+<p><b>pi:</b> {{  pi }}  </p>
+<p> {{  t }}  </p>
+<p> {{  t1[1] }}  </p>
+<p> {{  t2['nom'] }}  </p>
+<p> {{  t3[1]['title'] }}  </p>
+{% if products is empty %}
+<p>no products found.</p>
+{% endif %}
+    
+    
+{% endblock %}

@@ -1,0 +1,26 @@
+
+{% extends 'base.html.twig' %}
+
+{% block title %}Authors List!{% endblock %}
+
+{% block body %}
+<style>
+    .example-wrapper { margin: 1em auto; max-width: 800px; width: 95%; font: 18px/1.5 sans-serif; }
+    .example-wrapper code { background: #F5F5F5; padding: 2px 6px; }
+</style>
+
+<div class="example-wrapper">
+    <h1>Usinemariem1s List</h1>
+    <a href="{{ path('app_usinemariem1_create') }}">Create New Usinemariem1</a><hr>
+    {% for usinemariem1 in usinemariem1s %}
+        <p><b>Nom : </b> {{ usinemariem1.nom }} </p>
+        <p><b>Nombre de matériel : </b> {{ usinemariem1.nbmateriel }} </p>
+        <p><b>Date de production : </b> {{ usinemariem1.dateproduction|date('d/m/Y') }} </p>
+        <p><b>Statut : </b> {{ usinemariem1.statut ? 'Actif' : 'Inactif' }} </p>
+        <a href="{{ path('app_usinemariem1_update',{ id: usinemariem1.id }) }}" >Update</a>
+        <a href="{{ path('app_usinemariem1_delete',{ id: usinemariem1.id }) }}" >Delete</a>
+        <hr>
+    {% endfor %}
+</div>
+
+{% endblock %}
